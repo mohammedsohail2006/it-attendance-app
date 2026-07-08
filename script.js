@@ -116,7 +116,7 @@ function display() {
         ? document.getElementById("otherText").value
         : subjectSelect.value;
 
-    str = `${sectionText} (II year) Attendance\n\n`;
+    str = `${sectionText} (III year) Attendance\n\n`;
     str += `Presentees (${countPresent}):\n${presentList}\n\n`;
     str += `Absentees (${countAbsent}):\n${absentList}\n\n`;
     str += `In ${subject} on ${currentDate}`;
