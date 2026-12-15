@@ -25,11 +25,6 @@ const data = [
                 "Name": "BADDI HARSHAVARDHAN"
             },
             {
-                "Id": "24911A1207",
-                "Section": "IT-A",
-                "Name": "BADHAVATH SRINU"
-            },
-            {
                 "Id": "24911A1208",
                 "Section": "IT-A",
                 "Name": "BAIKADI CHANDU"
