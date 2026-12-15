@@ -1,85 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
     <title>III IT Attendance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <h1 class="title">Attendance</h1>
-    <h3 id="section">IT</h3>
-
-    <div class="select-subject">
-        <label for="Section_Batch"><b>Select Section / Batch :</b></label>
-        <select id="Section_Batch">
-            <option value="IT">IT</option>
-            <option value="IT-A">IT-A</option>
-            <option value="IT-B">IT-B</option>
-            <option value="IT-C">IT-C</option>
-        </select>
-    </div>
-
-    <div class="select-subject">
-        <label for="subject"><b>Select Class :</b></label>
-        <select id="subject">
-            <option value="" disabled selected>Select a subject</option>
-            <option value="Automata & Compiler Design">ACD</option>
-            <option value="Full Stack Development">FSD</option>
-            <option value="Essentials of Artificial Intelligence">EAI</option>
-            <option value="Data Warehousing & Data Mining">DWDM</option>
-            <option value="Gender Sensitization">GS</option>
-            <option value="Full Stack Development Lab",">FSD lab</option>
-            <option value="Data Mining & Case Tools Lab">DMCT lab</option>
-            <option value="Industrial Oriented Mini Project / Internship">MiniProject Lab</option>
-            <option value="Training & Placement Assessments">T&PA</option>
-            <option value="other">Others</option>
-        </select>
-    </div>
-
-    <div id="popup" style="display: none;">
-        <label for="otherText">If Others : </label>
-        <input type="text" id="otherText" placeholder="Please Specify">
-    </div>
-
-    <div class="togg">
-        <input type="checkbox" class="switch" id="switch">
-        <label for="switch"></label>
-    </div>
-
-    <div class="data" id="data"></div>
-
-    <div class="features">
-        <div class="container">
-            <label>Generate with Names:</label>
-            <label class="toggle-names-switch">
-                <input class="toggle-names-switch-button" type="checkbox" />
-                <div></div>
-            </label>
-        </div>
-
-        <div class="top">
-            <label for="display">Details : </label>
-            <textarea id="display" readonly rows="17" cols="40"></textarea>
-            <div id="copy" class="copy">
-                <img src="https://img.icons8.com/material-outlined/48/null/copy.png" alt="" width="15px" />
+    <main class="app-shell">
+        <header class="page-header">
+            <div class="brand-mark" aria-hidden="true">A</div>
+            <div class="header-copy">
+                <p class="eyebrow">INFORMATION TECHNOLOGY</p>
+                <h1 class="title">Attendance <span class="title-dot">.</span></h1>
+                <p class="subtitle">A simple way to mark your class attendance.</p>
             </div>
-        </div>
+            <div class="year-chip">III YEAR</div>
+        </header>
 
-        <div class="buttons">
-            <button id="reset">Reset</button>
-            <button class="Whatsapp">
-                <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" width="30px" alt="" />WhatsApp
-            </button>
-        </div>
-    </div>
+        <section class="setup-card" aria-label="Attendance setup">
+            <div class="section-heading">
+                <div>
+                    <p class="step-label">STEP 01</p>
+                    <h2>Class details</h2>
+                </div>
+                <span class="section-hint">Choose your section and subject</span>
+            </div>
 
-    <div class="developer-credit">
-        Designed and developed by <span class="developer-name">Ruthvik Katta</span> and edited by <span class="developer-name">Mohammed Sohail</span>
-    </div>
+            <div class="setup-grid">
+                <div class="field-group">
+                    <label for="Section_Batch">Section / Batch</label>
+                    <div class="select-wrap">
+                        <select id="Section_Batch">
+                            <option value="IT">IT</option>
+                            <option value="IT-A">IT-A</option>
+                            <option value="IT-B">IT-B</option>
+                            <option value="IT-C">IT-C</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="subject">Class / Subject</label>
+                    <div class="select-wrap">
+                        <select id="subject">
+                            <option value="" disabled selected>Select a subject</option>
+                            <option value="Automata & Compiler Design">ACD</option>
+                            <option value="Full Stack Development">FSD</option>
+                            <option value="Essentials of Artificial Intelligence">EAI</option>
+                            <option value="Data Warehousing & Data Mining">DWDM</option>
+                            <option value="Gender Sensitization">GS</option>
+                            <option value="Full Stack Development Lab">FSD lab</option>
+                            <option value="Data Mining & Case Tools Lab">DMCT lab</option>
+                            <option value="Industrial Oriented Mini Project / Internship">MiniProject Lab</option>
+                            <option value="Training & Placement Assessments">T&amp;PA</option>
+                            <option value="other">Others</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="popup" class="other-subject">
+                    <label for="otherText">Specify subject</label>
+                    <input type="text" id="otherText" placeholder="Enter subject name">
+                </div>
+            </div>
+        </section>
+
+        <section class="attendance-card" aria-label="Mark attendance">
+            <div class="attendance-toolbar">
+                <div>
+                    <p class="step-label">STEP 02</p>
+                    <h2>Mark attendance</h2>
+                    <p class="helper-text">Tap a student's status to switch between present and absent.</p>
+                </div>
+                <div class="mode-control">
+                    <span class="mode-caption">Attendance mode</span>
+                    <div class="togg">
+                        <input type="checkbox" class="switch" id="switch">
+                        <label for="switch"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="list-heading">
+                <span>STUDENT LIST</span>
+                <span class="tap-hint">Tap status to update</span>
+            </div>
+            <div class="data" id="data"></div>
+        </section>
+
+        <section class="features result-card" aria-label="Attendance message">
+            <div class="result-heading">
+                <div>
+                    <p class="step-label">STEP 03</p>
+                    <h2>Attendance message</h2>
+                    <p class="helper-text">Review the generated message, then copy or share it.</p>
+                </div>
+                <div class="container">
+                    <label for="names-toggle">Include student names</label>
+                    <label class="toggle-names-switch" id="names-toggle">
+                        <input class="toggle-names-switch-button" type="checkbox">
+                        <div></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="top">
+                <label for="display">Generated details</label>
+                <div class="message-wrap">
+                    <textarea id="display" readonly rows="17" cols="40" spellcheck="false"></textarea>
+                    <div id="copy" class="copy" role="button" tabindex="0" aria-label="Copy attendance message" title="Copy message">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                        <span>Copy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="reset" type="button"><span aria-hidden="true">↺</span> Reset</button>
+                <button class="Whatsapp" type="button">
+                    <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" width="24" height="24" alt="">
+                    Share on WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <footer class="developer-credit">
+            Designed and developed by <span class="developer-name">Ruthvik Katta</span> and edited by <span class="developer-name">Mohammed Sohail</span>
+        </footer>
+    </main>
 
     <script type="module" src="script.js"></script>
 </body>
